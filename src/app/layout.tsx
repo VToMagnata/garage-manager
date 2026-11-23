@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 import "./globals.css";
-import { ControlerProvider } from "./provider/HeaderControler";
+import { ControlerProvider } from "@/app/adm/provider/HeaderControler";
 
 export const metadata: Metadata = {
   title: "Gerenciador de Garagem",

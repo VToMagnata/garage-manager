@@ -7,25 +7,58 @@ datasource db {
   provider = "postgresql"
 }
 
+model ADM {
+  id       String     @id @default(uuid())
+  name     String
+  email    String     @unique
+  password String
+  gainsTotal    Float      @default(0)
+  monthlyEarnings Float      @default(0)
+  vagas    Vagancie[]
+  clients  Client[]
+  reports Reports[]
+}
+
+model Reports {
+  id        String   @id @default(uuid())
+  name      String
+  type      String
+  format    String
+  filters   Json?
+  createdAt DateTime @default(now())
+
+  adm       ADM      @relation(fields: [admId], references: [id])
+  admId     String
+}
+
 model Vagancie {
-  number       String @id
-  busy         Boolean @default(false)
-  pago         Boolean @default(false)
+  number       String   @id
+  busy         Boolean  @default(false)
+  pago         Boolean  @default(false)
   value        Float
-  feriasIs     Boolean @default(false)
+  feriasIs     Boolean  @default(false)
   feriasExit   String?
   feriasReturn String?
-  client       Client?
+
+  adm          ADM      @relation(fields: [admId], references: [id])
+  admId        String
+
+  client       Client?  @relation(fields: [clientId], references: [id])
+  clientId     String?
 }
 
 model Client {
-  id         String    @id @default(uuid())
+  id         String     @id @default(uuid())
   name       String
-  email      String    @unique
+  email      String     @unique
+  password   String
   cpf        String?    @unique
   telefone   String?
   modelo     String?
   placa      String?
-  vaga       Vagancie? @relation(fields: [vagaNumber], references: [number])
-  vagaNumber String?   @unique
+
+  adm        ADM        @relation(fields: [admId], references: [id])
+  admId      String
+
+  vagas      Vagancie[]
 }
