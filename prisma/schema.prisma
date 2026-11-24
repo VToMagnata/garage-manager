@@ -17,6 +17,17 @@ model ADM {
   vagas    Vagancie[]
   clients  Client[]
   reports Reports[]
+  despesas  Despesa[]
+}
+
+model Despesa {
+  id        String   @id @default(uuid())
+  descricao String
+  valor     Float
+  data      DateTime @default(now())
+
+  adm       ADM      @relation(fields: [admId], references: [id])
+  admId     String
 }
 
 model Reports {

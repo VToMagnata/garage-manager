@@ -1,22 +1,13 @@
-import { cookies } from "next/headers";
-import { jwtVerify } from "jose";
+import { redirect } from "next/navigation";
 import HomeClient from "./HomeClient";
 import { listVagas, listClients } from "@/app/adm/actions/Fun-PRIS";
+import { getSessionAdmId } from "@/app/adm/actions/Session";
 
 export default async function HomeServer() {
-  // pega o id do admin que está dentro do cookie do login
-  let admId = "";
-  const token = (await cookies()).get("adm_token")?.value;
+  const admId = await getSessionAdmId();
 
-  if (token) {
-    try {
-      const secret = new TextEncoder().encode(process.env.JWT_SECRET);
-      const { payload } = await jwtVerify(token, secret);
-      admId = String(payload.sub ?? "");
-    } catch {
-      // token inválido ou vencido: admId fica vazio
-    }
-  }
+  // sem login válido? manda pro login
+  if (!admId) redirect("/public/login/adm");
 
   const vagas = await listVagas();
   const clientes = await listClients();

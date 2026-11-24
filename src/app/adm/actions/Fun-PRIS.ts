@@ -3,10 +3,15 @@
 import type { Vagancie, Client } from "@/app/adm/store/ADM";
 import prisma from "@/lib/prisma";
 import { toVaga, toClient } from "./Mappers";
+import { getSessionAdmId } from "./Session";
 
-// BUSCAR todos os clientes
+// BUSCAR só os clientes DO ADMIN LOGADO
 export async function listClients(): Promise<Client[]> {
+  const admId = await getSessionAdmId();
+  if (!admId) return [];
+
   const clients = await prisma.client.findMany({
+    where: { admId },
     include: { vagas: true },
   });
   return clients.map(toClient);
@@ -20,23 +25,14 @@ export async function setClient(number: string, clientId: string) {
   });
 }
 
-// BUSCAR ID DO ADMINISTRADOR
-export async function getAdmId(email: string): Promise<string | null> {
-  const adm = await prisma.aDM.findUnique({
-    where: {
-      email,
-    },
-    select: {
-      id: true,
-    },
-  });
 
-  return adm?.id ?? null;
-}
-
-// BUSCAR todas as vagas (já com o cliente de cada uma)
+// BUSCAR só as vagas DO ADMIN LOGADO (já com o cliente de cada uma)
 export async function listVagas(): Promise<Vagancie[]> {
+  const admId = await getSessionAdmId();
+  if (!admId) return [];
+
   const vagas = await prisma.vagancie.findMany({
+    where: { admId },
     include: { client: true },
   });
 
