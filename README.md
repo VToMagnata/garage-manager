@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## 🗺️ Diagramas
 
-## Getting Started
+Visão geral de como a aplicação funciona, da entrada do usuário até os dados chegando na tela.
 
-First, run the development server:
+### Fluxo da aplicação
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/226d7634-6a8f-4187-b53c-6bdc619877c9" alt="Fluxo da aplicação" width="820" />
+</p>
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+<p align="center"><sub>Do login até a área de cada tipo de usuário.</sub></p>
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Fluxo do ADM
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/63b520f1-026f-4bd9-ab7b-4e66baf6afd6" alt="Fluxo do ADM" width="820" />
+</p>
 
-## Learn More
+<p align="center"><sub>Como os dados saem do banco e chegam ao front-end.</sub></p>
 
-To learn more about Next.js, take a look at the following resources:
+| Camada | Responsabilidade |
+| --- | --- |
+| **Schema** | Define e constrói as tabelas no banco |
+| **Funções Prisma** | Se comunicam com o banco (leitura e escrita) |
+| **Mappers** | Traduzem os dados para o front e evitam conflitos de TypeScript |
+| **Store** | Gerenciador de estado global do ADM |
+| **Front-end** | Telas que consomem a store |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🧠 Tomada de decisões
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> 🚧 **Em andamento.** Esta seção será escrita ao final da aplicação, com as escolhas técnicas e os motivos por trás delas.
