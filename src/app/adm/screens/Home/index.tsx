@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ActivityPanel from "./components/ActivityPanel";
 import DashboardHeader from "../../components/DashboardHeader";
 import ParkingMap from "./components/ParkingMap";
 import Sidebar from "../../components/Sidebar";
@@ -46,9 +45,8 @@ const HomePage = () => {
 
           <StatsGrid />
 
-          <div className="grid grid-cols-1 gap-[18px] xl:grid-cols-[minmax(0,1.9fr)_minmax(270px,.72fr)]">
+          <div className="flex w-full">
             <ParkingMap />
-            <ActivityPanel />
           </div>
         </div>
       </main>

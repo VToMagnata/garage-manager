@@ -3,12 +3,44 @@
 
 import Icon from "@/app/adm/components/Icon";
 import ModalEdit from "../ModalEdit";
-import { useState } from "react";
-import { useADM_PROPS } from "@/app/adm/store/ADM";
+import { useEffect, useState } from "react";
+import { useADM_PROPS, type Vagancie } from "@/app/adm/store/ADM";
+
+// hoje no formato "AAAA-MM-DD" (horário local)
+const hojeLocal = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+
+// texto e cor da etiqueta de disponibilidade
+function statusDaVaga(v: Vagancie, temporario: boolean) {
+  if (temporario) {
+    return { texto: "Temporário", classe: "bg-sky-50 text-sky-700 ring-sky-100" };
+  }
+  if (v.feriasIs) {
+    return { texto: "Em férias", classe: "bg-amber-50 text-amber-700 ring-amber-100" };
+  }
+  if (v.busy) {
+    return { texto: "Ocupada", classe: "bg-rose-50 text-rose-600 ring-rose-100" };
+  }
+  return { texto: "Disponível", classe: "bg-emerald-50 text-emerald-700 ring-emerald-100" };
+}
 
 export default function VacancyList() {
   const ArrayVacancies = useADM_PROPS((s) => s.ArrayVagacie);
   const setDeleteVagancie = useADM_PROPS((s) => s.setDeleteVagancie);
+  const temporarios = useADM_PROPS((s) => s.ArrayTemporarios);
+const loadTemporarios = useADM_PROPS((s) => s.loadTemporarios);
+
+useEffect(() => {
+  loadTemporarios();
+}, [loadTemporarios]);
+
+const hoje = hojeLocal();
+const temporarioAtivo = (numero: string) =>
+  temporarios.some(
+    (t) => t.vagaNumber === numero && t.entrada <= hoje && t.saida >= hoje
+  );
 
   const [openModal, setOpenModal] = useState(false);
   const [numero, setNumero] = useState("");
@@ -70,23 +102,15 @@ export default function VacancyList() {
                   </div>
                 </td>
 
-                <td className="px-4 py-3.5 text-center align-middle">
-                  <span
-                    className={`inline-flex items-center justify-center rounded-full px-2.5 py-1 text-[9px] font-bold ring-1 ${
-                      v.feriasIs
-                        ? "bg-amber-50 text-amber-700 ring-amber-100"
-                        : v.busy
-                          ? "bg-rose-50 text-rose-600 ring-rose-100"
-                          : "bg-emerald-50 text-emerald-700 ring-emerald-100"
-                    }`}
-                  >
-                    {v.feriasIs
-                      ? "Em férias"
-                      : v.busy
-                        ? "Ocupada"
-                        : "Disponível"}
-                  </span>
-                </td>
+<td className="px-4 py-3.5 text-center align-middle">
+  <span
+    className={`inline-flex items-center justify-center rounded-full px-2.5 py-1 text-[9px] font-bold ring-1 ${
+      statusDaVaga(v, temporarioAtivo(v.number)).classe
+    }`}
+  >
+    {statusDaVaga(v, temporarioAtivo(v.number)).texto}
+  </span>
+</td>
 
                 <td className="px-4 py-3.5 text-center align-middle font-semibold">
                   R$ {v.value}

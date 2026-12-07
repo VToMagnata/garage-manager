@@ -1,3 +1,4 @@
+
 "use client";
 
 import Icon from "../../../../components/Icon";
@@ -21,7 +22,7 @@ const filters: { label: string; value: Filter }[] = [
 
 export default function ParkingMap() {
   const [filter, setFilter] = useState<Filter>("all");
-  const ArrayVacancies = useADM_PROPS((s) => s.ArrayVagacie)
+  const ArrayVacancies = useADM_PROPS((s) => s.ArrayVagacie);
 
   const spots = ArrayVacancies.map((spot) => {
     const tone = spot.busy ? "busy" : spot.feriasIs ? "reserved" : "free";
@@ -34,7 +35,7 @@ export default function ParkingMap() {
   }).filter((spot) => filter === "all" || spot.tone === filter);
 
   return (
-    <section className="overflow-hidden rounded-[17px] border border-[#e0e5e0] bg-white shadow-sm shadow-emerald-950/5">
+    <section className="h-[400px] w-full overflow-hidden rounded-[17px] border border-[#e0e5e0] bg-white shadow-sm shadow-emerald-950/5">
       <div className="flex items-start justify-between px-[22px] pb-4 pt-5">
         <div>
           <h2 className="text-sm font-bold">Mapa de vagas</h2>
@@ -80,13 +81,13 @@ export default function ParkingMap() {
         </div>
       </div>
 
-      <div className="overflow-x-auto bg-[#fafbf9] px-[22px] py-6">
+      <div className="w-full overflow-x-auto bg-[#fafbf9] px-[22px] py-6">
         {spots.length === 0 ? (
           <p className="py-6 text-center text-[11px] text-[#959c97]">
             Nenhuma vaga para mostrar.
           </p>
         ) : (
-          <div className="grid min-w-[570px] grid-cols-6 gap-2">
+          <div className="grid w-full grid-cols-6 gap-2">
             {spots.map((spot) => (
               <button
                 className={`relative flex h-[91px] flex-col items-center justify-center rounded-[9px] border p-2 transition-transform hover:-translate-y-0.5 ${spotTones[spot.tone]}`}

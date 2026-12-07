@@ -18,16 +18,34 @@ model ADM {
   clients  Client[]
   reports Reports[]
   despesas  Despesa[]
+  temporarios Temporario[]
 }
 
 model Despesa {
   id        String   @id @default(uuid())
   descricao String
   valor     Float
+  tipo      String   @default("saida") // "entrada" ou "saida"
   data      DateTime @default(now())
 
   adm       ADM      @relation(fields: [admId], references: [id])
   admId     String
+}
+
+model Temporario {
+  id         String   @id @default(uuid())
+  valor      Float
+  entrada    String   // "AAAA-MM-DD"
+  saida      String   // "AAAA-MM-DD"
+  modelo     String
+  placa      String
+  createdAt  DateTime @default(now())
+
+  vaga       Vagancie @relation(fields: [vagaNumber], references: [number], onDelete: Cascade)
+  vagaNumber String
+
+  adm        ADM      @relation(fields: [admId], references: [id])
+  admId      String
 }
 
 model Reports {
@@ -56,6 +74,7 @@ model Vagancie {
 
   client       Client?  @relation(fields: [clientId], references: [id])
   clientId     String?
+  temporarios Temporario[]
 }
 
 model Client {
@@ -67,6 +86,7 @@ model Client {
   telefone   String?
   modelo     String?
   placa      String?
+  money      Float?
 
   adm        ADM        @relation(fields: [admId], references: [id])
   admId      String

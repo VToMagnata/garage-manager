@@ -9,7 +9,6 @@ type FormData = {
   email: string;
   cpf: string;
   telefone: string;
-  vagaAssociada: string;
   modelo: string;
   placa: string;
 };
@@ -33,7 +32,6 @@ export default function ModalEditClient({
     email: client.email,
     cpf: client.cpf,
     telefone: client.telefone,
-    vagaAssociada: client.vagaAssociada,
     modelo: client.carro.modelo,
     placa: client.carro.placa,
   });
@@ -58,7 +56,6 @@ export default function ModalEditClient({
       email: data.email.trim(),
       cpf: data.cpf.trim(),
       telefone: data.telefone.trim(),
-      vagaAssociada: data.vagaAssociada.trim(),
       carro: {
         ...client.carro,
         modelo: data.modelo.trim(),
@@ -180,16 +177,12 @@ export default function ModalEditClient({
           </div>
 
           <div>
-            <label className={labelClass} htmlFor="edit-client-vacancy">
-              Garagem de origem
-            </label>
-            <input
-              id="edit-client-vacancy"
-              className={inputClass}
-              value={data.vagaAssociada}
-              onChange={(e) => change("vagaAssociada", e.target.value)}
-              type="text"
-            />
+            <span className={labelClass}>Vagas do cliente</span>
+            <div className="flex min-h-11 w-full items-center rounded-[10px] border border-[#dce3de] bg-[#f1f4f2] px-3 text-xs font-semibold text-[#6f7973]">
+              {client.vagas.length > 0
+                ? client.vagas.map((v) => v.number).join(", ")
+                : "Nenhuma vaga ligada"}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

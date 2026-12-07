@@ -13,6 +13,8 @@ const vazio: ClientFormData = {
   email: "",
   cpf: "",
   telefone: "",
+  money: 0,
+  vagas: [],
   carro: {
     modelo: "",
     placa: "",
