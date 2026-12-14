@@ -5,6 +5,7 @@ type Stat = {
   value: string;
   note: string;
   tone: string;
+  noteTone?: string;
 };
 
 export default function StatCard({ stat }: { stat: Stat }) {
@@ -30,9 +31,11 @@ export default function StatCard({ stat }: { stat: Stat }) {
       >
         {stat.value}
       </strong>
-      <small className="mt-1.5 block text-[10px] text-[#a0a6a2]">
-        {stat.note}
-      </small>
+<small
+  className={`mt-1.5 block text-[10px] ${stat.noteTone ?? "text-[#a0a6a2]"}`}
+>
+  {stat.note}
+</small>
     </article>
   );
 }

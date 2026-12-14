@@ -1,7 +1,7 @@
 "use client";
 
 import Icon, { type IconName } from "../../../../components/Icon"
-import { useADM_PROPS } from "@/app/adm/store/ADM";
+import { Despesa, useADM_PROPS } from "@/app/adm/store/ADM";
 import StatCard from "./SubComponents/StatCard";
 
 type Stat = {
@@ -10,14 +10,34 @@ type Stat = {
   value: string;
   note: string;
   tone: string;
+  noteTone?: string;
 };
 
+const chaveMes = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+
+function totaisDoMes(lista: Despesa[], chave: string) {
+  let receitas = 0;
+  let despesas = 0;
+
+  for (const d of lista) {
+    if (chaveMes(new Date(d.data)) !== chave) continue;
+
+    if (d.tipo === "entrada") receitas += d.valor;
+    else despesas += d.valor;
+  }
+
+  return { receitas, despesas, saldo: receitas - despesas };
+}
 
 export default function StatsGrid() {
   const total = useADM_PROPS((s) => s.total);
   const occupied = useADM_PROPS((s) => s.occupied);
+  const despesas = useADM_PROPS((s) => s.ArrayDespesas);
 
   const percent = total > 0 ? (occupied / total) * 100 : 0;
+  const atual = totaisDoMes(despesas, chaveMes(new Date()));
+  const saldo = atual.saldo;
 
   const freeSpots: Stat = {
     icon: "garageEmpty",
@@ -26,14 +46,22 @@ export default function StatsGrid() {
     note: "Disponíveis neste momento",
     tone: "bg-emerald-50 text-emerald-700",
   };
+  
 
-  const revenue: Stat = {
-    icon: "chart",
-    label: "Receita mês",
-    value: "colocar ganacias",
-    note: "Padrão ganhos: R$ 0,00",
-    tone: "bg-violet-50 text-violet-700",
-  };
+const revenue: Stat = {
+  icon: "chart",
+  label: "Receita mês",
+  noteTone: saldo < 0 ? "text-red-500" : "text-[#a0a6a2]",
+  value: atual.receitas.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }),
+  note: `Padrão ganhos: ${saldo.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  })}`,
+  tone: "bg-violet-50 text-violet-700",
+};
 
   return (
     <section

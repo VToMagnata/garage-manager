@@ -35,7 +35,7 @@ function totaisDoMes(lista: Despesa[], chave: string) {
     if (d.tipo === "entrada") receitas += d.valor;
     else despesas += d.valor;
   }
-
+  
   return { receitas, despesas, saldo: receitas - despesas };
 }
 
