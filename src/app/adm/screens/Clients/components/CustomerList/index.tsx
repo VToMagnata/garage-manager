@@ -99,7 +99,7 @@ export default function CustomerList() {
                 </td>
                 <td className="px-4 py-3.5">
                   <strong className="block font-semibold text-[#5f6963]">
-                    {customer.vagaAssociada}
+                    {customer.vagas.map((v) => v.number).join(", ") || "Sem vaga"}
                   </strong>
                 </td>
                 <td className="px-4 py-3.5"></td>
